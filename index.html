@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#073b3a" />
+  <meta name="description" content="Maré Boa — planeje sua próxima viagem para a praia. Conheça o pacote para a Praia dos Carneiros." />
+  <title>Maré Boa | Sua próxima viagem começa aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23073b3a'/%3E%3Cpath d='M8 37c8-8 16-8 24 0s16 8 24 0M8 48c8-8 16-8 24 0s16 8 24 0' fill='none' stroke='%23f7b27b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-visual">
+      <a class="brand brand-light" href="#inicio" aria-label="Maré Boa - início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>maré<span class="brand-soft">boa</span></span>
+      </a>
+      <div class="auth-copy">
+        <span class="eyebrow eyebrow-light"><i></i> O seu próximo destino</span>
+        <h1>Deixe a rotina<br /><em>em outra maré.</em></h1>
+        <p>Sol no rosto, pé na areia e histórias novas para contar. A sua próxima viagem começa com um simples “vamos?”.</p>
+        <div class="auth-trip-note">
+          <span class="note-icon">✳</span>
+          <span><strong>Praia dos Carneiros, PE</strong><small>12 a 15 de março de 2027 · 4 dias de descanso</small></span>
+        </div>
+      </div>
+      <div class="auth-bottom"><span>Feito para quem precisa de mar.</span><span>01 / 03</span></div>
+    </div>
+
+    <main class="auth-panel">
+      <div class="auth-panel-top">
+        <span class="mobile-brand">maré<span>boa</span></span>
+        <span class="already-account" id="authTopText">Ainda não tem uma conta?</span>
+        <button class="text-button" id="authTopToggle" type="button">Criar conta</button>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-heading">
+          <span class="eyebrow">BEM-VINDO(A) A BORDO</span>
+          <h2 id="authTitle">Entre na sua conta</h2>
+          <p id="authSubtitle">Acesse para continuar planejando seus dias de sol.</p>
+        </div>
+        <div class="auth-tabs" role="tablist" aria-label="Acesso à conta">
+          <button class="auth-tab active" id="loginTab" role="tab" aria-selected="true" type="button">Entrar</button>
+          <button class="auth-tab" id="signupTab" role="tab" aria-selected="false" type="button">Criar conta</button>
+        </div>
+        <form id="authForm" novalidate>
+          <div class="field-group" id="nameField" hidden>
+            <label for="authName">Seu nome</label>
+            <input id="authName" name="name" type="text" autocomplete="name" placeholder="Como podemos te chamar?" />
+          </div>
+          <div class="field-group">
+            <label for="authEmail">E-mail</label>
+            <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required />
+          </div>
+          <div class="field-group">
+            <div class="label-line"><label for="authPassword">Senha</label><span class="field-hint">Mínimo de 6 caracteres</span></div>
+            <div class="password-wrap"><input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" minlength="6" required /><button class="password-toggle" type="button" id="togglePassword" aria-label="Mostrar senha">◉</button></div>
+          </div>
+          <div class="form-message" id="authMessage" aria-live="polite"></div>
+          <button class="button button-dark button-full" type="submit"><span id="authSubmitText">Entrar na minha conta</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="auth-divider"><span>ou continue explorando</span></div>
+        <button class="button button-outline button-full" id="exploreButton" type="button">Conhecer a viagem <span aria-hidden="true">↓</span></button>
+        <p class="auth-legal">Ao continuar, você concorda com nossos <a href="#termos" class="fake-link">termos de uso</a> e <a href="#privacidade" class="fake-link">política de privacidade</a>.</p>
+      </div>
+      <div class="auth-footer"><span>© 2026 Maré Boa Viagens</span><span class="secure-label">✦ Viagem leve, do começo ao fim</span></div>
+    </main>
+  </div>
+
+  <div class="site-shell" id="siteShell" hidden>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand brand-dark" href="#inicio" aria-label="Maré Boa - início"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>maré<span class="brand-soft">boa</span></span></a>
+        <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+        <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+          <a href="#experiencia">A experiência</a>
+          <a href="#roteiro">Roteiro</a>
+          <a href="#pacote">O pacote</a>
+          <a href="#inscricao">Inscrição</a>
+        </nav>
+        <div class="header-actions"><span class="user-greeting" id="userGreeting">Olá!</span><button class="logout-button" id="logoutButton" type="button">Sair</button></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-shade"></div>
+        <div class="container hero-content">
+          <span class="eyebrow eyebrow-light"><i></i> UMA VIAGEM, MUITAS MEMÓRIAS</span>
+          <h1>Seu lugar feliz<br />tem <em>cheiro de mar.</em></h1>
+          <p>Quatro dias para desacelerar, descobrir paisagens incríveis e viver a leveza de estar perto do mar.</p>
+          <div class="hero-buttons"><a class="button button-coral" href="#inscricao">Quero fazer parte <span>↗</span></a><a class="hero-link" href="#experiencia">Descobrir a viagem <span>↓</span></a></div>
+          <div class="hero-meta"><span><b>12–15</b><small>MARÇO 2027</small></span><span class="meta-divider"></span><span><b>Praia dos Carneiros</b><small>TAMANDARÉ · PERNAMBUCO</small></span><span class="hero-price"><small>A PARTIR DE</small><b>R$ 1.190</b><small>POR PESSOA*</small></span></div>
+        </div>
+        <div class="hero-scroll">ROLE PARA DESCOBRIR <span></span></div>
+      </section>
+
+      <section class="intro-section section-pad" id="experiencia">
+        <div class="container intro-grid">
+          <div class="section-kicker"><span>01 / A EXPERIÊNCIA</span><span class="kicker-line"></span></div>
+          <div class="intro-copy"><h2>Mais que uma viagem.<br /><em>Uma pausa que faz bem.</em></h2><p>Imagine acordar sem pressa, sentir a brisa do mar e ter o dia inteiro pela frente. Preparamos uma experiência para você aproveitar o melhor da Praia dos Carneiros, com conforto, boas companhias e tempo para simplesmente viver.</p><a class="underlined-link" href="#roteiro">Conheça o roteiro <span>↗</span></a></div>
+          <div class="intro-stats"><div><strong>04</strong><span>dias de viagem</span></div><div><strong>03</strong><span>noites de hospedagem</span></div><div><strong>20</strong><span>vagas disponíveis*</span></div></div>
+        </div>
+      </section>
+
+      <section class="destination-section">
+        <div class="destination-photo" role="img" aria-label="Vista de águas azul-turquesa e coqueiros em uma praia tropical"></div>
+        <div class="destination-card"><span class="eyebrow">NOSSO DESTINO</span><h2>Praia dos<br /><em>Carneiros.</em></h2><p>Tamandaré, Pernambuco</p><div class="destination-card-bottom"><span>Águas mornas · Coqueirais · Piscinas naturais</span><span>↗</span></div></div>
+      </section>
+
+      <section class="itinerary-section section-pad" id="roteiro">
+        <div class="container">
+          <div class="section-heading"><div><span class="eyebrow">02 / UM GOSTINHO DO QUE VEM POR AÍ</span><h2>Quatro dias para<br /><em>guardar na memória.</em></h2></div><p>Uma programação equilibrada entre passeios, descanso e aquele tempo livre que também faz parte das férias.</p></div>
+          <div class="itinerary-grid">
+            <article class="day-card"><span class="day-number">DIA 01</span><div class="day-icon">☼</div><h3>Chegada & boas-vindas</h3><p>Check-in, passeio para reconhecer a região e um fim de tarde para brindar o início da viagem.</p><span class="day-time">SEX · 12 MAR</span></article>
+            <article class="day-card"><span class="day-number">DIA 02</span><div class="day-icon">≈</div><h3>Mar de possibilidades</h3><p>Dia de praia, banho de mar e opção de passeio de catamarã pelas paisagens da região.</p><span class="day-time">SÁB · 13 MAR</span></article>
+            <article class="day-card"><span class="day-number">DIA 03</span><div class="day-icon">✳</div><h3>Seu ritmo, seu mar</h3><p>Manhã livre para relaxar, explorar a vila ou aproveitar uma experiência opcional.</p><span class="day-time">DOM · 14 MAR</span></article>
+            <article class="day-card"><span class="day-number">DIA 04</span><div class="day-icon">↗</div><h3>Até logo, praia</h3><p>Café da manhã, check-out e retorno com a câmera cheia e a energia renovada.</p><span class="day-time">SEG · 15 MAR</span></article>
+          </div>
+          <p class="itinerary-footnote">*Roteiro ilustrativo. A ordem das atividades pode mudar conforme clima, maré e logística local.</p>
+        </div>
+      </section>
+
+      <section class="package-section section-pad" id="pacote">
+        <div class="container package-grid">
+          <div class="package-copy"><span class="eyebrow">03 / TUDO PENSADO PARA VOCÊ</span><h2>Você cuida da<br /><em>vontade de ir.</em></h2><p>A gente organiza os detalhes para sua única preocupação ser escolher o protetor solar.</p><div class="included-list"><div><span class="checkmark">✓</span><span><strong>03 noites de hospedagem</strong><small>Hotel parceiro com café da manhã</small></span></div><div><span class="checkmark">✓</span><span><strong>Transfer local</strong><small>Deslocamentos previstos no roteiro</small></span></div><div><span class="checkmark">✓</span><span><strong>Acompanhamento da equipe</strong><small>Suporte durante a experiência</small></span></div><div><span class="checkmark">✓</span><span><strong>Tempo livre de verdade</strong><small>Para aproveitar do seu jeito</small></span></div></div></div>
+          <aside class="price-card"><div class="price-card-top"><span class="eyebrow">PACOTE MARÉ BOA</span><span class="limited-tag">VALOR ESPECIAL</span></div><div class="price-destination">Praia dos Carneiros <span>· PE</span></div><div class="price-old">De R$ 1.390</div><div class="price-main"><span>R$</span> 1.190 <small>/ pessoa</small></div><p class="price-condition">Valor ilustrativo para pagamento à vista.</p><div class="price-divider"></div><div class="price-info-row"><span>Data</span><strong>12 a 15 mar. 2027</strong></div><div class="price-info-row"><span>Duração</span><strong>4 dias / 3 noites</strong></div><div class="price-info-row"><span>Inscrições até</span><strong>20 fev. 2027*</strong></div><a class="button button-dark button-full" href="#inscricao">Reservar meu lugar <span>↗</span></a><span class="price-disclaimer">*Sujeito à disponibilidade. Valores e condições demonstrativos.</span></aside>
+        </div>
+      </section>
+
+      <section class="signup-section section-pad" id="inscricao">
+        <div class="container signup-grid">
+          <div class="signup-copy"><span class="eyebrow eyebrow-light">04 / SUA PRÓXIMA HISTÓRIA</span><h2>O mar está<br />chamando. <em>Vem?</em></h2><p>Preencha seus dados e conte para a gente como você quer viver essa experiência. A inscrição é demonstrativa e não gera cobrança.</p><div class="signup-contact"><span class="contact-icon">✉</span><span><small>FICOU COM DÚVIDAS?</small><strong>oi@mareboa.exemplo</strong></span></div></div>
+          <div class="signup-form-card"><div class="form-card-heading"><div><span class="eyebrow">FORMULÁRIO DE INTERESSE</span><h3>Vamos planejar sua viagem?</h3></div><span class="step-pill">01 — 02</span></div>
+            <form id="tripForm" novalidate>
+              <div class="form-grid">
+                <div class="field-group"><label for="tripName">Nome completo *</label><input id="tripName" name="name" type="text" placeholder="Seu nome" required /></div>
+                <div class="field-group"><label for="tripEmail">E-mail *</label><input id="tripEmail" name="email" type="email" placeholder="voce@email.com" required /></div>
+                <div class="field-group"><label for="tripPhone">Celular / WhatsApp *</label><input id="tripPhone" name="phone" type="tel" placeholder="(00) 00000-0000" inputmode="tel" required required /></div>
+                <div class="field-group"><label for="departureCity">Cidade de saída *</label><input id="departureCity" name="city" type="text" placeholder="Ex.: Recife - PE" required required /></div>
+                <div class="field-group"><label for="tripDate">Data da viagem</label><select id="tripDate" name="date"><option value="12 a 15 de março de 2027">12 a 15 de março de 2027</option><option value="Quero saber sobre próximas datas">Quero saber sobre próximas datas</option></select></div>
+                <div class="field-group"><label for="travelers">Quantidade de viajantes</label><select id="travelers" name="travelers"><option value="1">1 pessoa</option><option value="2" selected>2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option><option value="5">5 pessoas</option><option value="6">6 pessoas</option></select></div>
+              </div>
+              <div class="addons"><span class="addons-title">Deixe a experiência com a sua cara <small>(opcionais)</small></span><label class="addon-option"><input type="checkbox" name="addon" value="Passeio de catamarã" data-price="190" /><span class="custom-check"></span><span class="addon-name">Passeio de catamarã</span><strong>+ R$ 190 <small>/ pessoa</small></strong></label><label class="addon-option"><input type="checkbox" name="addon" value="Seguro viagem" data-price="75" /><span class="custom-check"></span><span class="addon-name">Seguro viagem</span><strong>+ R$ 75 <small>/ pessoa</small></strong></label></div>
+              <div class="price-estimate"><span>Estimativa por pessoa</span><strong id="estimatePerPerson">R$ 1.190</strong><small id="estimateTotal">Total para 2 pessoas: R$ 2.380</small></div>
+              <div class="field-group message-field"><label for="tripMessage">Quer contar mais alguma coisa? <span>(opcional)</span></label><textarea id="tripMessage" name="message" rows="3" placeholder="Dúvidas, preferências ou um pedido especial..."></textarea></div>
+              <label class="consent-line"><input type="checkbox" id="consent" required /><span>Estou ciente de que esta é uma inscrição demonstrativa e autorizo o contato sobre a viagem. *</span></label>
+              <div class="form-message" id="tripMessageStatus" aria-live="polite"></div>
+              <button class="button button-coral button-full" type="submit">Enviar minha inscrição <span>↗</span></button>
+              <p class="form-security-note">Seus dados são usados apenas para esta demonstração local. Nenhuma compra ou reserva será realizada.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-section"><div class="container closing-inner"><span class="closing-spark">✳</span><h2>Até o próximo<br /><em>mergulho.</em></h2><a class="button button-outline-light" href="#inicio">Voltar ao início ↑</a></div></section>
+    </main>
+
+    <footer class="site-footer" id="termos"><div class="container footer-inner"><a class="brand brand-dark" href="#inicio"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>maré<span class="brand-soft">boa</span></span></a><p>Boas viagens começam com boas histórias.</p><span>© 2026 Maré Boa Viagens · Protótipo demonstrativo</span></div><div class="container footer-note" id="privacidade">Valores, datas, disponibilidade, hospedagem e serviços apresentados são fictícios e servem apenas como conteúdo de demonstração do site.</div></footer>
+  </div>
+
+  <div class="modal-backdrop" id="successModal" hidden>
+    <div class="success-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" type="button" aria-label="Fechar">×</button>
+      <div class="success-symbol">✓</div><span class="eyebrow">INSCRIÇÃO RECEBIDA</span><h2 id="modalTitle">Que bom ter você<br /><em>nessa maré!</em></h2><p id="modalText">Seus dados foram registrados nesta demonstração.</p><div class="modal-summary" id="modalSummary"></div><button class="button button-dark button-full" id="modalDone" type="button">Continuar explorando</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
